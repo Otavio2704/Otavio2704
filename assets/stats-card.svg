@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="452" viewBox="0 0 960 452">
+<defs><linearGradient id="gold" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fde047"/><stop offset="0.5" stop-color="#facc15"/><stop offset="1" stop-color="#ca8a04"/></linearGradient><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0c0e13"/><stop offset="1" stop-color="#15120a"/></linearGradient><radialGradient id="glow" cx="0.9" cy="0.05" r="0.6"><stop offset="0" stop-color="#eab308" stop-opacity="0.22"/><stop offset="1" stop-color="#eab308" stop-opacity="0"/></radialGradient><linearGradient id="tile" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a1d26"/><stop offset="1" stop-color="#12141b"/></linearGradient><clipPath id="barclip"><rect x="40" y="318" width="880" height="14" rx="7"/></clipPath></defs>
+<rect x="1" y="1" width="958" height="450" rx="22" fill="url(#bg)" stroke="#3a3420" stroke-width="2"/>
+<rect x="1" y="1" width="958" height="450" rx="22" fill="url(#glow)"/>
+<g font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif">
+<text x="40" y="58" font-size="13" font-weight="700" letter-spacing="3" fill="url(#gold)">ESTATÍSTICAS DO GITHUB</text>
+<text x="40" y="100" font-size="34" font-weight="800" fill="#f5f5f4">@Otavio2704</text>
+<text x="920" y="100" font-size="15" fill="#a8a29e" text-anchor="end">Back-end Java · Spring Boot · PostgreSQL</text>
+<line x1="40" y1="122" x2="920" y2="122" stroke="#2a2a2a" stroke-width="1"/>
+<rect x="40" y="146" width="205" height="112" rx="16" fill="url(#tile)" stroke="#2c2a1e" stroke-width="1.5"/>
+<rect x="60" y="146" width="165" height="3" rx="1.5" fill="url(#gold)"/>
+<text x="64" y="208" font-size="42" font-weight="800" fill="url(#gold)">56</text>
+<text x="64" y="238" font-size="14" fill="#a8a29e">Repositórios</text>
+<rect x="265" y="146" width="205" height="112" rx="16" fill="url(#tile)" stroke="#2c2a1e" stroke-width="1.5"/>
+<rect x="285" y="146" width="165" height="3" rx="1.5" fill="url(#gold)"/>
+<text x="289" y="208" font-size="42" font-weight="800" fill="url(#gold)">54</text>
+<text x="289" y="238" font-size="14" fill="#a8a29e">Estrelas</text>
+<rect x="490" y="146" width="205" height="112" rx="16" fill="url(#tile)" stroke="#2c2a1e" stroke-width="1.5"/>
+<rect x="510" y="146" width="165" height="3" rx="1.5" fill="url(#gold)"/>
+<text x="514" y="208" font-size="42" font-weight="800" fill="url(#gold)">1,1k</text>
+<text x="514" y="238" font-size="14" fill="#a8a29e">Commits</text>
+<rect x="715" y="146" width="205" height="112" rx="16" fill="url(#tile)" stroke="#2c2a1e" stroke-width="1.5"/>
+<rect x="735" y="146" width="165" height="3" rx="1.5" fill="url(#gold)"/>
+<text x="739" y="208" font-size="42" font-weight="800" fill="url(#gold)">10</text>
+<text x="739" y="238" font-size="14" fill="#a8a29e">Pull requests</text>
+<text x="40" y="294" font-size="12" font-weight="700" letter-spacing="2.5" fill="#a8a29e">LINGUAGENS MAIS USADAS</text>
+<text x="920" y="294" font-size="12" fill="#78716c" text-anchor="end">por repositório</text>
+<g clip-path="url(#barclip)">
+<rect x="40.00" y="318" width="410.67" height="14" fill="#facc15"/>
+<rect x="450.67" y="318" width="146.67" height="14" fill="#fb923c"/>
+<rect x="597.33" y="318" width="88.00" height="14" fill="#a3e635"/>
+<rect x="685.33" y="318" width="88.00" height="14" fill="#c084fc"/>
+<rect x="773.33" y="318" width="58.67" height="14" fill="#f87171"/>
+<rect x="832.00" y="318" width="58.67" height="14" fill="#38bdf8"/>
+<rect x="890.67" y="318" width="29.33" height="14" fill="#60a5fa"/>
+</g>
+<circle cx="47" cy="359" r="6" fill="#facc15"/>
+<text x="60" y="364" font-size="15" font-weight="600" fill="#e7e5e4">Java</text>
+<text x="220" y="364" font-size="14" fill="#a8a29e" text-anchor="end">46,7%</text>
+<circle cx="267" cy="359" r="6" fill="#fb923c"/>
+<text x="280" y="364" font-size="15" font-weight="600" fill="#e7e5e4">JavaScript</text>
+<text x="440" y="364" font-size="14" fill="#a8a29e" text-anchor="end">16,7%</text>
+<circle cx="487" cy="359" r="6" fill="#a3e635"/>
+<text x="500" y="364" font-size="15" font-weight="600" fill="#e7e5e4">Shell</text>
+<text x="660" y="364" font-size="14" fill="#a8a29e" text-anchor="end">10,0%</text>
+<circle cx="707" cy="359" r="6" fill="#c084fc"/>
+<text x="720" y="364" font-size="15" font-weight="600" fill="#e7e5e4">Python</text>
+<text x="880" y="364" font-size="14" fill="#a8a29e" text-anchor="end">10,0%</text>
+<circle cx="47" cy="393" r="6" fill="#f87171"/>
+<text x="60" y="398" font-size="15" font-weight="600" fill="#e7e5e4">PLpgSQL</text>
+<text x="220" y="398" font-size="14" fill="#a8a29e" text-anchor="end">6,7%</text>
+<circle cx="267" cy="393" r="6" fill="#38bdf8"/>
+<text x="280" y="398" font-size="15" font-weight="600" fill="#e7e5e4">CSS</text>
+<text x="440" y="398" font-size="14" fill="#a8a29e" text-anchor="end">6,7%</text>
+<circle cx="487" cy="393" r="6" fill="#60a5fa"/>
+<text x="500" y="398" font-size="15" font-weight="600" fill="#e7e5e4">TypeScript</text>
+<text x="660" y="398" font-size="14" fill="#a8a29e" text-anchor="end">3,3%</text>
+<text x="920" y="436" font-size="11" fill="#57534e" text-anchor="end">Atualizado em 30/12/2026</text>
+</g></svg>
