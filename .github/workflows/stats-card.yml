@@ -1,0 +1,124 @@
+name: Atualizar card de estatísticas
+
+on:
+  schedule:
+    - cron: "0 * * * *"   # a cada hora
+  workflow_dispatch:       # também pode ser disparado manualmente
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Gerar SVG com dados atuais
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const path = require('path');
+            const USER = 'Otavio2704';
+            const HANDLE = '@Otavio2704';
+            const TAGLINE = 'Back-end Java · Spring Boot · PostgreSQL';
+            const PALETTE = {
+              Java: '#facc15', JavaScript: '#fb923c', CSS: '#38bdf8', TypeScript: '#60a5fa',
+              HTML: '#f87171', Shell: '#a3e635', Python: '#c084fc', 'PL/pgSQL': '#94a3b8',
+              Outras: '#57534e'
+            };
+            const FALLBACK_COLORS = ['#facc15', '#fb923c', '#38bdf8', '#60a5fa', '#f87171', '#a3e635', '#c084fc', '#94a3b8'];
+
+            // Dados
+            const user = (await github.rest.users.getByUsername({ username: USER })).data;
+            const repos = await github.paginate(github.rest.repos.listForUser, { username: USER, type: 'owner', per_page: 100 });
+            const own = repos.filter((r) => !r.fork);
+            const stars = own.reduce((s, r) => s + (r.stargazers_count || 0), 0);
+            const counts = {};
+            for (const r of own) if (r.language) counts[r.language] = (counts[r.language] || 0) + 1;
+            const langs = Object.entries(counts).sort((a, b) => b[1] - a[1]);
+            const commits = (await github.rest.search.commits({ q: `author:${USER}` })).data.total_count;
+            const prs = (await github.rest.search.issuesAndPullRequests({ q: `author:${USER} type:pr` })).data.total_count;
+
+            const d = { repos: user.public_repos, stars, commits, prs, langs };
+
+            // Render
+            const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+            const fmtCount = (n) => (n >= 1000 ? (n / 1000).toFixed(1).replace('.', ',') + 'k' : n.toLocaleString('pt-BR'));
+            const W = 960, H = 452;
+            const total = d.langs.reduce((s, [, c]) => s + c, 0) || 1;
+            const langPcts = d.langs.map(([n, c]) => [n, (c / total) * 100]);
+            const top = langPcts.slice(0, 7);
+            const rest = langPcts.slice(7).reduce((s, [, p]) => s + p, 0);
+            if (rest > 0) top.push(['Outras', rest]);
+            const sumPct = top.reduce((s, [, p]) => s + p, 0) || 1;
+            const items = top.map(([n, p], i) => [n, (p / sumPct) * 100, PALETTE[n] || FALLBACK_COLORS[i % FALLBACK_COLORS.length]]);
+            const kpis = [
+              [String(d.repos), 'Repositórios'],
+              [String(d.stars), 'Estrelas'],
+              [fmtCount(d.commits), 'Commits'],
+              [String(d.prs), 'Pull requests']
+            ];
+            const updated = new Date().toLocaleDateString('pt-BR', { timeZone: 'America/Sao_Paulo' });
+
+            const out = [];
+            out.push(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">`);
+            out.push('<defs>' +
+              '<linearGradient id="gold" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fde047"/><stop offset="0.5" stop-color="#facc15"/><stop offset="1" stop-color="#ca8a04"/></linearGradient>' +
+              '<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0c0e13"/><stop offset="1" stop-color="#15120a"/></linearGradient>' +
+              '<radialGradient id="glow" cx="0.9" cy="0.05" r="0.6"><stop offset="0" stop-color="#eab308" stop-opacity="0.22"/><stop offset="1" stop-color="#eab308" stop-opacity="0"/></radialGradient>' +
+              '<linearGradient id="tile" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a1d26"/><stop offset="1" stop-color="#12141b"/></linearGradient>' +
+              '<clipPath id="barclip"><rect x="40" y="318" width="880" height="14" rx="7"/></clipPath>' +
+              '</defs>');
+            out.push(`<rect x="1" y="1" width="${W - 2}" height="${H - 2}" rx="22" fill="url(#bg)" stroke="#3a3420" stroke-width="2"/>`);
+            out.push(`<rect x="1" y="1" width="${W - 2}" height="${H - 2}" rx="22" fill="url(#glow)"/>`);
+            out.push('<g font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif">');
+            out.push('<text x="40" y="58" font-size="13" font-weight="700" letter-spacing="3" fill="url(#gold)">ESTATÍSTICAS DO GITHUB</text>');
+            out.push(`<text x="40" y="100" font-size="34" font-weight="800" fill="#f5f5f4">${esc(HANDLE)}</text>`);
+            out.push(`<text x="920" y="100" font-size="15" fill="#a8a29e" text-anchor="end">${esc(TAGLINE)}</text>`);
+            out.push('<line x1="40" y1="122" x2="920" y2="122" stroke="#2a2a2a" stroke-width="1"/>');
+            const tw = 205, gap = 20, x0 = 40, y0 = 146, th = 112;
+            kpis.forEach(([v, l], i) => {
+              const x = x0 + i * (tw + gap);
+              out.push(`<rect x="${x}" y="${y0}" width="${tw}" height="${th}" rx="16" fill="url(#tile)" stroke="#2c2a1e" stroke-width="1.5"/>`);
+              out.push(`<rect x="${x + 20}" y="${y0}" width="${tw - 40}" height="3" rx="1.5" fill="url(#gold)"/>`);
+              out.push(`<text x="${x + 24}" y="${y0 + 62}" font-size="42" font-weight="800" fill="url(#gold)">${esc(v)}</text>`);
+              out.push(`<text x="${x + 24}" y="${y0 + 92}" font-size="14" fill="#a8a29e">${esc(l)}</text>`);
+            });
+            out.push('<text x="40" y="294" font-size="12" font-weight="700" letter-spacing="2.5" fill="#a8a29e">LINGUAGENS MAIS USADAS</text>');
+            out.push('<text x="920" y="294" font-size="12" fill="#78716c" text-anchor="end">por repositório</text>');
+            out.push('<g clip-path="url(#barclip)">');
+            let bx = 40;
+            for (const [, p, c] of items) {
+              const w = (p * 880) / 100;
+              out.push(`<rect x="${bx.toFixed(2)}" y="318" width="${w.toFixed(2)}" height="14" fill="${c}"/>`);
+              bx += w;
+            }
+            out.push('</g>');
+            items.forEach(([n, p, c], i) => {
+              const col = i % 4, row = Math.floor(i / 4);
+              const lx = 40 + col * 220, ly = 364 + row * 34;
+              out.push(`<circle cx="${lx + 7}" cy="${ly - 5}" r="6" fill="${c}"/>`);
+              out.push(`<text x="${lx + 20}" y="${ly}" font-size="15" font-weight="600" fill="#e7e5e4">${esc(n)}</text>`);
+              out.push(`<text x="${lx + 180}" y="${ly}" font-size="14" fill="#a8a29e" text-anchor="end">${p.toFixed(1).replace('.', ',')}%</text>`);
+            });
+            out.push(`<text x="920" y="436" font-size="11" fill="#57534e" text-anchor="end">Atualizado em ${updated}</text>`);
+            out.push('</g></svg>');
+
+            fs.mkdirSync('assets', { recursive: true });
+            fs.writeFileSync(path.join('assets', 'stats-card.svg'), out.join('\n') + '\n');
+            core.info(`Repos ${d.repos} · Estrelas ${d.stars} · Commits ${d.commits} · PRs ${d.prs}`);
+
+      - name: Commitar se mudou
+        run: |
+          git config user.name "stats-bot"
+          git config user.email "stats-bot@users.noreply.github.com"
+          git add assets/stats-card.svg
+          if git diff --cached --quiet; then
+            echo "Sem mudanças."
+          else
+            git commit -m "chore: atualiza card de estatísticas"
+            git push
+          fi
