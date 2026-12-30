@@ -203,17 +203,7 @@ Fora do código, sigo compartilhando o que aprendo como **Criador de Conteúdo E
 ## 🚀 Minhas estatísticas no GitHub
 
 <div align="center">
-  <img width="49%" src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=Otavio2704&theme=github_dark" />
-  <img width="49%" src="https://raw.githubusercontent.com/Otavio2704/Otavio2704/main/profile-summary-card-output/github_dark/1-repos-per-language.svg" />
-</div>
-
-<div align="center">
-  <img width="49%" src="https://raw.githubusercontent.com/Otavio2704/Otavio2704/main/profile-summary-card-output/github_dark/2-most-commit-language.svg" />
-  <img width="49%" src="https://github-profile-summary-cards.vercel.app/api/cards/stats?username=Otavio2704&theme=github_dark" />
-</div>
-
-<div align="center">
-  <img width="49%" src="https://raw.githubusercontent.com/Otavio2704/Otavio2704/main/profile-summary-card-output/github_dark/4-productive-time.svg" />
+  <img src="./assets/stats-card.svg" alt="Estatísticas do GitHub de Otávio Guedes" width="100%" />
 </div>
 
 ---
